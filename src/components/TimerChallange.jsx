@@ -11,12 +11,16 @@ export default function TimerChallange({title, targetTime}) {
     
     function handleStart(){        
         setTimerStarted(true);
-        timer.current = setTimeout(() => {setTimerExpired(true)}, targetTime * 1000);
+        timer.current = setTimeout(() => 
+            {
+                setTimerExpired(true);
+                dialog.current.open();
+            }, targetTime * 1000);
     }
 
     function handleStop(){
         clearTimeout(timer.current);
-        dialog.current.showModal();
+        //dialog.current.showModal();
     }
 
     return<> 
